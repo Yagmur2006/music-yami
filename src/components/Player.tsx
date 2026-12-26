@@ -47,7 +47,7 @@ export function FullPlayer() {
 
   return (
     <div
-      className={`fixed inset-0 z-50 mx-auto w-full max-w-[430px] overflow-hidden bg-ink/80 backdrop-blur-2xl transition-transform duration-300 ease-out ${open ? "translate-y-0" : "pointer-events-none translate-y-full"}`}
+      className={`fixed inset-0 z-50 mx-auto w-full max-w-[430px] overflow-hidden bg-ink transition-transform duration-300 ease-out ${open ? "translate-y-0" : "pointer-events-none translate-y-full"}`}
       aria-hidden={!open}
     >
       {current && (
@@ -55,8 +55,8 @@ export function FullPlayer() {
           {/* full-bleed artwork */}
           <div className="absolute inset-x-0 top-0 h-[72%]" style={coverStyle(current.hue)}>
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className={`${playing ? "spin-slow" : "spin-slow [animation-play-state:paused]"} flex h-64 w-64 items-center justify-center rounded-full border border-white/20 bg-black/20 shadow-2xl backdrop-blur-md`}>
-                <div className="flex h-44 w-44 items-center justify-center rounded-full border border-white/20 text-[5.5rem] drop-shadow-xl backdrop-blur-md" style={coverStyle((current.hue + 40) % 360)}>
+              <div className={`${playing ? "spin-slow" : "spin-slow [animation-play-state:paused]"} flex h-64 w-64 items-center justify-center rounded-full border border-white/20 bg-black/20 shadow-2xl`}>
+                <div className="flex h-44 w-44 items-center justify-center rounded-full border border-white/20 text-[5.5rem] drop-shadow-xl" style={coverStyle((current.hue + 40) % 360)}>
                   <span className="-rotate-12">{current.cafeEmoji}</span>
                 </div>
               </div>

@@ -93,7 +93,7 @@ export default function CafePage() {
           {songs.map((s, i) => (
             <SongRow key={s.id} song={s} queue={songs} index={i} />
           ))}
-          {!songs.length && <p className="glass-light mx-2 rounded-2xl px-4 py-3 text-center text-sm text-ink">This cafe hasn’t uploaded songs yet.</p>}
+          {!songs.length && <p className="px-2 py-8 text-center text-sm text-ink/70">This cafe hasn’t uploaded songs yet.</p>}
         </div>
       </div>
     </div>

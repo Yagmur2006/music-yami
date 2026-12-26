@@ -71,7 +71,7 @@ export default function HomePage() {
             <Link
               key={c.id}
               href={`/cafe/${c.id}`}
-              className="group relative h-48 w-36 shrink-0 snap-start overflow-hidden rounded-[1.8rem] ring-1 ring-white/40 shadow-[0_14px_30px_rgba(41,19,63,0.28)] active:scale-[0.97]"
+              className="group relative h-48 w-36 shrink-0 snap-start overflow-hidden rounded-[1.8rem] shadow-[0_14px_30px_rgba(1,12,24,0.45)] active:scale-[0.97]"
             >
               <Cover hue={c.hue} emoji={c.emoji} className="absolute inset-0 h-full w-full rounded-none pb-10" />
               <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/70 text-white backdrop-blur-sm">
@@ -105,7 +105,7 @@ export default function HomePage() {
           )}
         </div>
         {!owner && playlist.length === 0 && (
-          <p className="glass-light mt-2 inline-block rounded-xl px-2 py-1 text-[11px] font-medium leading-relaxed text-ink">
+          <p className="mt-2 px-1 text-[11px] font-medium leading-relaxed text-ink">
             There are no songs in your personal playlist yet. Add a song to get started.
           </p>
         )}

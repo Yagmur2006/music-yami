@@ -24,7 +24,7 @@ export default function SongRow({
 
   return (
     <div
-      className={`glass-light flex items-center gap-3 rounded-2xl p-2 transition-transform ${active ? "ring-2 ring-white/60" : "active:scale-[0.99]"}`}
+      className={`flex items-center gap-3 rounded-2xl border border-white/25 p-2 transition-colors ${active ? "bg-cream" : "bg-cream/80 active:bg-cream"}`}
     >
       <button
         type="button"
