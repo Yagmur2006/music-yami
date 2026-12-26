@@ -23,6 +23,7 @@ export type CafeCard = {
 export type OwnerCafe = CafeCard & { email: string | null };
 
 export const MAX_TOP_SONGS = 5;
+export const MAX_SONGS_PER_BATCH = 200;
 
 export function fmt(sec: number) {
   if (!Number.isFinite(sec) || sec < 0) return "0:00";

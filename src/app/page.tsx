@@ -14,7 +14,7 @@ export default function HomePage() {
   const [q, setQ] = useState("");
   const cafes = useFetch<{ cafes: CafeCard[] }>("/api/cafes");
   const topSongs = useFetch<{ songs: Song[] }>("/api/top-songs");
-  const playlistUrl = playlist.length ? `/api/songs?ids=${playlist.join(",")}` : null;
+  const playlistUrl = !owner && playlist.length ? `/api/songs?ids=${playlist.join(",")}` : null;
   const songs = useFetch<{ songs: Song[] }>(playlistUrl);
 
   const term = q.trim().toLowerCase();
@@ -27,13 +27,13 @@ export default function HomePage() {
     [topSongs.data, term],
   );
   const songList = useMemo(() => {
-    if (!playlist.length) return [];
+    if (owner || !playlist.length) return [];
     const map = new Map((songs.data?.songs ?? []).map((s) => [s.id, s]));
     return playlist
       .map((id) => map.get(id))
       .filter((s): s is Song => !!s)
       .filter((s) => !term || `${s.title} ${s.artist} ${s.cafeName}`.toLowerCase().includes(term));
-  }, [songs.data, playlist, term]);
+  }, [songs.data, playlist, term, owner]);
 
   return (
     <div className="px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
@@ -104,7 +104,7 @@ export default function HomePage() {
             </div>
           )}
         </div>
-        {playlist.length === 0 && (
+        {!owner && playlist.length === 0 && (
           <p className="mt-2 px-1 text-[11px] leading-relaxed text-cream/55">
             There are no songs in your personal playlist yet. Add a song to get started.
           </p>
@@ -137,7 +137,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {playlist.length > 0 && (
+      {!owner && playlist.length > 0 && (
         <section className="mt-6">
           <h2 className="mb-2 text-lg font-bold tracking-wide">My Playlist</h2>
           <div className="-mx-2 flex flex-col">

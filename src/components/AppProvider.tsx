@@ -48,7 +48,15 @@ export default function AppProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
   const [guest, setGuest] = useState(false);
   const [owner, setOwnerState] = useState<OwnerCafe | null>(null);
-  const setOwner = useCallback((next: OwnerCafe | null) => setOwnerState(next), []);
+  const setOwner = useCallback((next: OwnerCafe | null) => {
+    setOwnerState(next);
+    if (next && typeof window !== "undefined") {
+      // Owner mode and guest mode are separate. Keep the guest playlist in
+      // localStorage, but do not carry guest mode into the owner dashboard.
+      localStorage.removeItem("cw_guest");
+      setGuest(false);
+    }
+  }, []);
   const [profile, setProfileState] = useState<Profile>({ name: "Guest", avatar: "😎" });
   const [liked, setLiked] = useState<number[]>([]);
   const [playlist, setPlaylist] = useState<number[]>([]);

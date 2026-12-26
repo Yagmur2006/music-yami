@@ -6,6 +6,7 @@ import { useApp } from "@/components/AppProvider";
 import { usePlayer } from "@/components/PlayerProvider";
 import Cover from "@/components/Cover";
 import TopSongsManager from "@/components/TopSongsManager";
+import BulkSongUpload from "@/components/BulkSongUpload";
 import { Icon } from "@/components/icons";
 import { useFetch } from "@/lib/useFetch";
 import { fmt, type CafeCard, type Song } from "@/lib/types";
@@ -100,7 +101,7 @@ export default function ManagePage() {
       setArtist("");
       setUrl("");
       if (fileRef.current) fileRef.current.value = "";
-      showToast("Song added to your playlist");
+      showToast("Song added to your cafe playlist");
       reload();
     } catch (e2) {
       setErr(e2 instanceof Error ? e2.message : "Upload failed");
@@ -110,7 +111,7 @@ export default function ManagePage() {
   };
 
   const remove = async (s: Song) => {
-    if (!confirm(`Delete “${s.title}” from your playlist?`)) return;
+    if (!confirm(`Delete “${s.title}” from your cafe playlist?`)) return;
     await fetch(`/api/manage/songs/${s.id}`, { method: "DELETE" });
     showToast("Song deleted");
     reload();
@@ -124,7 +125,7 @@ export default function ManagePage() {
       <div className="mt-5 grid grid-cols-2 gap-3">
         <div className="rounded-[1.6rem] bg-cream p-4 text-ink">
           <p className="poster text-4xl text-poster">{songs.length}</p>
-          <p className="mt-1 text-xs font-semibold opacity-60">Songs in playlist</p>
+          <p className="mt-1 text-xs font-semibold opacity-60">Songs in cafe playlist</p>
         </div>
         <div className="glass rounded-[1.6rem] p-4">
           <p className="poster text-4xl text-coral">{fmt(songs.reduce((a, s) => a + s.duration, 0))}</p>
@@ -132,9 +133,11 @@ export default function ManagePage() {
         </div>
       </div>
 
+      <BulkSongUpload onUploaded={reload} />
+
       {/* upload */}
       <section className="glass mt-6 rounded-[2rem] p-5">
-        <h2 className="text-lg font-bold">Add a song</h2>
+        <h2 className="text-lg font-bold">Add a single song</h2>
         <form onSubmit={upload} className="mt-3 flex flex-col gap-3">
           <label className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border border-dashed border-white/30 bg-white/5 px-4 py-5 text-center">
             <Icon name="upload" className="h-7 w-7 text-coral" />
@@ -147,14 +150,14 @@ export default function ManagePage() {
           <input className="input" placeholder="Artist" value={artist} onChange={(e) => setArtist(e.target.value)} required />
           {err && <p className="rounded-xl bg-poster/25 px-3 py-2 text-sm font-medium">{err}</p>}
           <button type="submit" disabled={uploading || (!file && !url)} className="btn-primary h-14 rounded-full text-base font-bold">
-            {uploading ? "Uploading…" : "Add to my cafe playlist"}
+            {uploading ? "Uploading…" : "Add one song to cafe playlist"}
           </button>
         </form>
       </section>
 
       {/* playlist */}
       <section className="mt-6">
-        <h2 className="mb-2 text-lg font-bold">Your playlist</h2>
+        <h2 className="mb-2 text-lg font-bold">Cafe playlist</h2>
         <div className="flex flex-col gap-2">
           {songs.map((s, i) => (
             <div key={s.id} className="glass flex items-center gap-3 rounded-2xl p-2">
