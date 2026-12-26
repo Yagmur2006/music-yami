@@ -13,6 +13,7 @@ export default function HomePage() {
   const { profile, owner, playlist } = useApp();
   const [q, setQ] = useState("");
   const cafes = useFetch<{ cafes: CafeCard[] }>("/api/cafes");
+  const topSongs = useFetch<{ songs: Song[] }>("/api/top-songs");
   const playlistUrl = playlist.length ? `/api/songs?ids=${playlist.join(",")}` : null;
   const songs = useFetch<{ songs: Song[] }>(playlistUrl);
 
@@ -20,6 +21,10 @@ export default function HomePage() {
   const cafeList = useMemo(
     () => (cafes.data?.cafes ?? []).filter((c) => !term || `${c.name} ${c.tagline} ${c.location}`.toLowerCase().includes(term)),
     [cafes.data, term],
+  );
+  const topSongList = useMemo(
+    () => (topSongs.data?.songs ?? []).filter((s) => !term || `${s.title} ${s.artist} ${s.cafeName}`.toLowerCase().includes(term)),
+    [topSongs.data, term],
   );
   const songList = useMemo(() => {
     if (!playlist.length) return [];
@@ -78,7 +83,26 @@ export default function HomePage() {
               </span>
             </Link>
           ))}
-          {!cafes.loading && cafeList.length === 0 && <p className="py-6 text-sm text-cream/50">No cafes match “{q}”.</p>}
+          {!cafes.loading && cafes.error && (
+            <div className="px-1 py-6">
+              <p className="text-sm text-cream/60">Couldn’t load cafes.</p>
+              <button type="button" onClick={() => void cafes.reload()} className="mt-2 text-sm font-bold text-coral underline">
+                Try again
+              </button>
+            </div>
+          )}
+          {!cafes.loading && !cafes.error && cafeList.length === 0 && (
+            <div className="px-1 py-6">
+              <p className="text-sm text-cream/50">
+                {term ? `No cafes match “${q}”.` : "No cafes are available yet."}
+              </p>
+              {!term && (
+                <button type="button" onClick={() => void cafes.reload()} className="mt-2 text-sm font-bold text-coral underline">
+                  Refresh cafes
+                </button>
+              )}
+            </div>
+          )}
         </div>
         {playlist.length === 0 && (
           <p className="mt-2 px-1 text-[11px] leading-relaxed text-cream/55">
@@ -87,8 +111,34 @@ export default function HomePage() {
         )}
       </section>
 
+      <section className="mt-6">
+        <div className="mb-2 flex items-end justify-between gap-3">
+          <h2 className="text-lg font-bold tracking-wide">Top songs</h2>
+          <span className="text-[11px] font-semibold text-cream/45">From our cafes</span>
+        </div>
+        <div className="-mx-2 flex flex-col">
+          {topSongs.loading && [0, 1, 2].map((i) => <div key={i} className="glass m-2 h-14 animate-pulse rounded-2xl" />)}
+          {topSongList.map((s, i) => (
+            <SongRow key={s.id} song={s} queue={topSongList} index={i} showCafe />
+          ))}
+          {!topSongs.loading && topSongs.error && (
+            <div className="px-2 py-5 text-sm text-cream/55">
+              <p>Couldn’t load top songs.</p>
+              <button type="button" onClick={() => void topSongs.reload()} className="mt-2 font-bold text-coral underline">
+                Try again
+              </button>
+            </div>
+          )}
+          {!topSongs.loading && !topSongs.error && topSongList.length === 0 && (
+            <p className="px-2 py-5 text-sm text-cream/50">
+              {term ? `No top songs match “${q}”.` : "No top songs yet. Cafe owners can choose them in Manage."}
+            </p>
+          )}
+        </div>
+      </section>
+
       {playlist.length > 0 && (
-        <section className="mt-3">
+        <section className="mt-6">
           <h2 className="mb-2 text-lg font-bold tracking-wide">My Playlist</h2>
           <div className="-mx-2 flex flex-col">
             {songs.loading && [0, 1, 2, 3].map((i) => <div key={i} className="glass m-2 h-14 animate-pulse rounded-2xl" />)}

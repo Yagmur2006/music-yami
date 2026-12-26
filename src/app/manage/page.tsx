@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useApp } from "@/components/AppProvider";
 import { usePlayer } from "@/components/PlayerProvider";
 import Cover from "@/components/Cover";
+import TopSongsManager from "@/components/TopSongsManager";
 import { Icon } from "@/components/icons";
 import { useFetch } from "@/lib/useFetch";
 import { fmt, type CafeCard, type Song } from "@/lib/types";
@@ -198,6 +199,7 @@ export default function ManagePage() {
             {savingCafe ? "Saving…" : "Save cafe profile"}
           </button>
         </div>
+        <TopSongsManager songs={songs} />
       </section>
     </div>
   );

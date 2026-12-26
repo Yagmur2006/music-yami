@@ -1,4 +1,4 @@
-import { integer, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+import { integer, pgTable, serial, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 
 export const cafes = pgTable("cafes", {
   id: serial("id").primaryKey(),
@@ -25,5 +25,22 @@ export const songs = pgTable("songs", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const cafeTopSongs = pgTable(
+  "cafe_top_songs",
+  {
+    id: serial("id").primaryKey(),
+    cafeId: integer("cafe_id")
+      .notNull()
+      .references(() => cafes.id, { onDelete: "cascade" }),
+    songId: integer("song_id")
+      .notNull()
+      .references(() => songs.id, { onDelete: "cascade" }),
+    position: integer("position").notNull().default(0),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [uniqueIndex("cafe_top_songs_cafe_song_unique").on(table.cafeId, table.songId)],
+);
+
 export type Cafe = typeof cafes.$inferSelect;
 export type Song = typeof songs.$inferSelect;
+export type CafeTopSong = typeof cafeTopSongs.$inferSelect;

@@ -85,6 +85,9 @@ export default function ProfilePage() {
           <Link href="/manage" className="btn-primary mt-4 flex h-12 items-center justify-center gap-2 rounded-full font-bold">
             <Icon name="settings" className="h-5 w-5" /> Manage cafe profile
           </Link>
+          <Link href="/manage#top-songs" className="mt-3 block text-center text-xs font-bold text-poster underline">
+            Choose top songs
+          </Link>
         </section>
       ) : (
         <section className="glass mt-5 rounded-[2rem] p-5">

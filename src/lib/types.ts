@@ -22,6 +22,8 @@ export type CafeCard = {
 
 export type OwnerCafe = CafeCard & { email: string | null };
 
+export const MAX_TOP_SONGS = 5;
+
 export function fmt(sec: number) {
   if (!Number.isFinite(sec) || sec < 0) return "0:00";
   const m = Math.floor(sec / 60);

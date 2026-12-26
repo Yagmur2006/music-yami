@@ -96,6 +96,14 @@ async function init() {
       hue integer NOT NULL DEFAULT 200,
       created_at timestamp NOT NULL DEFAULT now()
     );
+    CREATE TABLE IF NOT EXISTS cafe_top_songs (
+      id serial PRIMARY KEY,
+      cafe_id integer NOT NULL REFERENCES cafes(id) ON DELETE CASCADE,
+      song_id integer NOT NULL REFERENCES songs(id) ON DELETE CASCADE,
+      position integer NOT NULL DEFAULT 0,
+      created_at timestamp NOT NULL DEFAULT now(),
+      UNIQUE(cafe_id, song_id)
+    );
   `);
 
   const [{ count }] = await db.select({ count: sql<number>`count(*)::int` }).from(cafes);
