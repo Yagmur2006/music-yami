@@ -123,7 +123,7 @@ export default function ManagePage() {
       <h1 className="poster mt-1 break-words text-[2.8rem] text-ink">{owner.name}</h1>
 
       <div className="mt-5 grid grid-cols-2 gap-3">
-        <div className="rounded-[1.6rem] bg-cream p-4 text-ink">
+        <div className="glass-light rounded-[1.6rem] p-4 text-ink">
           <p className="poster text-4xl text-poster">{songs.length}</p>
           <p className="mt-1 text-xs font-semibold opacity-60">Songs in cafe playlist</p>
         </div>
@@ -139,7 +139,7 @@ export default function ManagePage() {
       <section className="glass mt-6 rounded-[2rem] p-5">
         <h2 className="text-lg font-bold">Add a single song</h2>
         <form onSubmit={upload} className="mt-3 flex flex-col gap-3">
-          <label className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border border-dashed border-white/30 bg-white/5 px-4 py-5 text-center">
+          <label className="glass-subtle flex cursor-pointer flex-col items-center gap-1 rounded-2xl border border-dashed border-white/30 px-4 py-5 text-center">
             <Icon name="upload" className="h-7 w-7 text-coral" />
             <span className="max-w-full truncate text-sm font-semibold">{file ? file.name : "Choose an audio file"}</span>
             <span className="text-xs text-cream/50">mp3, wav, m4a, ogg · up to 30MB</span>
@@ -148,7 +148,7 @@ export default function ManagePage() {
           {!file && <input className="input" type="url" inputMode="url" placeholder="…or paste a direct audio link" value={url} onChange={(e) => setUrl(e.target.value)} />}
           <input className="input" placeholder="Song title" value={title} onChange={(e) => setTitle(e.target.value)} required />
           <input className="input" placeholder="Artist" value={artist} onChange={(e) => setArtist(e.target.value)} required />
-          {err && <p className="rounded-xl bg-poster/25 px-3 py-2 text-sm font-medium">{err}</p>}
+          {err && <p className="rounded-xl bg-poster/25 px-3 py-2 text-sm font-medium backdrop-blur-md">{err}</p>}
           <button type="submit" disabled={uploading || (!file && !url)} className="btn-primary h-14 rounded-full text-base font-bold">
             {uploading ? "Uploading…" : "Add one song to cafe playlist"}
           </button>
@@ -189,7 +189,7 @@ export default function ManagePage() {
         </div>
         <div className="mt-4 grid grid-cols-6 gap-2">
           {EMOJIS.map((e) => (
-            <button key={e} type="button" onClick={() => setForm({ ...form, emoji: e })} className={`flex aspect-square items-center justify-center rounded-2xl text-xl ${form.emoji === e ? "bg-gradient-to-br from-coral to-poster" : "bg-white/8"}`}>
+            <button key={e} type="button" onClick={() => setForm({ ...form, emoji: e })} className={`flex aspect-square items-center justify-center rounded-2xl text-xl ${form.emoji === e ? "border border-white/50 bg-gradient-to-br from-coral to-poster backdrop-blur-md" : "glass-subtle border border-white/15"}`}>
               {e}
             </button>
           ))}

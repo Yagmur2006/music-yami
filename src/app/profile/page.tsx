@@ -29,7 +29,7 @@ export default function ProfilePage() {
 
       <section className="glass mt-6 rounded-[2rem] p-5">
         <div className="flex items-center gap-4">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-coral to-poster text-4xl shadow-lg">
+          <div className="flex h-20 w-20 items-center justify-center rounded-full border border-white/40 bg-gradient-to-br from-coral to-poster text-4xl shadow-lg backdrop-blur-md">
             {profile.avatar}
           </div>
           <div className="min-w-0 flex-1">
@@ -39,11 +39,11 @@ export default function ProfilePage() {
         </div>
 
         <div className="mt-5 grid grid-cols-2 gap-3">
-          <Link href="/library" className="rounded-2xl bg-white/8 p-3 text-center">
+          <Link href="/library" className="glass-subtle rounded-2xl border border-white/15 p-3 text-center">
             <p className="poster text-3xl text-coral">{liked.length}</p>
             <p className="mt-1 text-xs text-cream/60">Liked songs</p>
           </Link>
-          <Link href="/library" className="rounded-2xl bg-white/8 p-3 text-center">
+          <Link href="/library" className="glass-subtle rounded-2xl border border-white/15 p-3 text-center">
             <p className="poster text-3xl text-coral">{playlist.length}</p>
             <p className="mt-1 text-xs text-cream/60">In my playlist</p>
           </Link>
@@ -64,7 +64,7 @@ export default function ProfilePage() {
               key={a}
               type="button"
               onClick={() => setProfile({ ...profile, avatar: a })}
-              className={`flex aspect-square items-center justify-center rounded-2xl text-2xl ${profile.avatar === a ? "bg-gradient-to-br from-coral to-poster" : "bg-white/8"}`}
+              className={`flex aspect-square items-center justify-center rounded-2xl text-2xl ${profile.avatar === a ? "border border-white/50 bg-gradient-to-br from-coral to-poster backdrop-blur-md" : "glass-subtle border border-white/15"}`}
             >
               {a}
             </button>
@@ -73,7 +73,7 @@ export default function ProfilePage() {
       </section>
 
       {owner ? (
-        <section className="mt-5 overflow-hidden rounded-[2rem] bg-cream p-4 text-ink">
+        <section className="glass-light mt-5 overflow-hidden rounded-[2rem] p-4 text-ink">
           <p className="script text-sm opacity-70">Your cafe</p>
           <div className="mt-2 flex items-center gap-3">
             <Cover hue={owner.hue} emoji={owner.emoji} className="h-16 w-16 rounded-2xl" />

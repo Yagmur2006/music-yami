@@ -32,13 +32,14 @@ export default function Cover({
   children?: ReactNode;
 }) {
   return (
-    <div className={`relative flex shrink-0 items-center justify-center overflow-hidden ${className}`} style={coverStyle(hue)}>
+    <div className={`relative flex shrink-0 items-center justify-center overflow-hidden border border-white/30 shadow-inner ${className}`} style={coverStyle(hue)}>
+      <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/25 via-transparent to-white/5" />
       {emoji ? (
-        <span className="select-none drop-shadow-[0_6px_10px_rgba(0,0,0,0.35)]" style={{ fontSize: "clamp(1.5rem, 40%, 6rem)" }}>
+        <span className="relative z-10 select-none drop-shadow-[0_6px_10px_rgba(0,0,0,0.35)]" style={{ fontSize: "clamp(1.5rem, 40%, 6rem)" }}>
           {emoji}
         </span>
       ) : (
-        <Icon name="music" className="h-1/2 w-1/2 text-white/70" />
+        <Icon name="music" className="relative z-10 h-1/2 w-1/2 text-white/70" />
       )}
       {children}
     </div>

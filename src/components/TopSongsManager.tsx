@@ -58,7 +58,7 @@ export default function TopSongsManager({ songs }: { songs: Song[] }) {
             Choose up to {MAX_TOP_SONGS} songs. Your selections appear on the home page.
           </p>
         </div>
-        <span className="shrink-0 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-cream/70">
+        <span className="glass-subtle shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs font-bold text-cream/70">
           {selected.length}/{MAX_TOP_SONGS}
         </span>
       </div>
@@ -68,7 +68,7 @@ export default function TopSongsManager({ songs }: { songs: Song[] }) {
           {[0, 1, 2].map((i) => <div key={i} className="glass h-16 animate-pulse rounded-2xl" />)}
         </div>
       ) : error ? (
-        <div className="mt-4 rounded-2xl bg-white/5 p-4 text-sm text-cream/65">
+        <div className="glass-subtle mt-4 rounded-2xl border border-white/15 p-4 text-sm text-cream/65">
           <p>Couldn’t load your top songs.</p>
           <button type="button" onClick={() => void reload()} className="mt-2 font-bold text-coral underline">
             Try again
@@ -87,14 +87,14 @@ export default function TopSongsManager({ songs }: { songs: Song[] }) {
                   aria-pressed={active}
                   disabled={saving}
                   onClick={() => toggle(song.id)}
-                  className={`flex items-center gap-3 rounded-2xl border p-2 text-left transition-colors ${active ? "border-coral/60 bg-coral/10" : "border-white/10 bg-white/5"}`}
+                  className={`flex items-center gap-3 rounded-2xl border p-2 text-left transition-colors ${active ? "border-coral/60 bg-coral/10 backdrop-blur-md" : "glass-subtle border-white/10"}`}
                 >
                   <Cover hue={song.hue} className="h-12 w-12 rounded-xl" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[15px] font-semibold">{song.title}</span>
                     <span className="block truncate text-xs text-cream/55">{song.artist} · {fmt(song.duration)}</span>
                   </span>
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${active ? "bg-coral text-ink" : "bg-white/10 text-cream/60"}`}>
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${active ? "border border-white/40 bg-coral text-ink backdrop-blur-md" : "glass-subtle border border-white/15 text-cream/60"}`}>
                     {active ? position + 1 : <Icon name="plus" className="h-4 w-4" />}
                   </span>
                 </button>

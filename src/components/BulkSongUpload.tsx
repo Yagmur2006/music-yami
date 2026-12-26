@@ -184,7 +184,7 @@ export default function BulkSongUpload({ onUploaded }: { onUploaded: () => void 
           <h2 id="bulk-upload-title" className="text-lg font-bold">Bulk add songs</h2>
           <p className="mt-1 text-xs leading-relaxed text-cream/55">Drop multiple audio files to add them to your cafe playlist in one batch.</p>
         </div>
-        <span className="shrink-0 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-cream/70">Max {MAX_SONGS_PER_BATCH}</span>
+        <span className="glass-subtle shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs font-bold text-cream/70">Max {MAX_SONGS_PER_BATCH}</span>
       </div>
 
       <div
@@ -195,7 +195,7 @@ export default function BulkSongUpload({ onUploaded }: { onUploaded: () => void 
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={drop}
-        className={`mt-4 flex flex-col items-center gap-2 rounded-2xl border border-dashed px-4 py-6 text-center transition-colors ${dragging ? "border-coral bg-coral/10" : "border-white/30 bg-white/5"}`}
+        className={`mt-4 flex flex-col items-center gap-2 rounded-2xl border border-dashed px-4 py-6 text-center transition-colors ${dragging ? "border-coral bg-coral/10 backdrop-blur-md" : "glass-subtle border-white/30"}`}
       >
         <Icon name="upload" className="h-8 w-8 text-coral" />
         <p className="text-sm font-semibold">{files.length ? `${files.length} file${files.length === 1 ? "" : "s"} ready` : "Drop audio files here"}</p>
@@ -217,7 +217,7 @@ export default function BulkSongUpload({ onUploaded }: { onUploaded: () => void 
       <p className="mt-2 text-xs text-cream/50">Limit: {MAX_SONGS_PER_BATCH} songs per batch. You can run another batch after this one finishes.</p>
 
       {files.length > 0 && (
-        <div className="mt-3 rounded-2xl bg-white/5 p-3">
+        <div className="glass-subtle mt-3 rounded-2xl border border-white/15 p-3">
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm font-semibold">{files.length} song{files.length === 1 ? "" : "s"} selected</p>
             <button type="button" onClick={removeSelection} disabled={uploading} className="text-xs font-bold text-coral underline">Clear</button>
@@ -228,7 +228,7 @@ export default function BulkSongUpload({ onUploaded }: { onUploaded: () => void 
         </div>
       )}
 
-      {error && <p role="alert" className="mt-3 rounded-xl bg-poster/25 px-3 py-2 text-sm font-medium text-cream">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-xl bg-poster/25 px-3 py-2 text-sm font-medium text-cream backdrop-blur-md">{error}</p>}
 
       {uploading && (
         <div className="mt-4" aria-live="polite">

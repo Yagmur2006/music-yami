@@ -68,7 +68,7 @@ export default function LoginPage() {
       </div>
 
       {owner && (
-        <p className="mt-4 rounded-2xl bg-white/10 p-3 text-sm">
+        <p className="glass mt-4 rounded-2xl p-3 text-sm">
           You’re signed in as <b>{owner.name}</b>.{" "}
           <button className="font-bold text-coral underline" onClick={() => router.push("/manage")}>Go to manage</button>
         </p>
@@ -94,13 +94,13 @@ export default function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
           required
         />
-        {error && <p className="rounded-xl bg-poster/25 px-3 py-2 text-sm font-medium text-cream">{error}</p>}
+        {error && <p className="rounded-xl bg-poster/25 px-3 py-2 text-sm font-medium text-cream backdrop-blur-md">{error}</p>}
         {showPurchase && (
           <a
             href={CAFEWAVE_PURCHASE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xl bg-white/10 px-3 py-3 text-sm font-bold text-coral"
+            className="glass-subtle flex items-center justify-center gap-2 rounded-xl border border-white/15 px-3 py-3 text-sm font-bold text-coral"
           >
             <Icon name="external" className="h-4 w-4" /> Buy a package to get your login details
           </a>
@@ -110,7 +110,7 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <div className="mt-5 rounded-2xl border border-white/15 p-4 text-center">
+      <div className="glass mt-5 rounded-2xl p-4 text-center">
         <p className="text-sm text-cream/65">New to CafeWave?</p>
         <a
           href={CAFEWAVE_PURCHASE_URL}
@@ -130,7 +130,7 @@ export default function LoginPage() {
           setError("");
           setShowPurchase(false);
         }}
-        className="mt-auto rounded-2xl border border-dashed border-white/25 p-3 text-left text-xs text-cream/65"
+        className="glass mt-auto rounded-2xl border border-dashed border-white/25 p-3 text-left text-xs text-cream/65"
       >
         <span className="font-bold text-cream">Try the demo cafe</span> — tap to fill in
         <br />
