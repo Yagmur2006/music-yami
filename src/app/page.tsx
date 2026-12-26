@@ -39,10 +39,10 @@ export default function HomePage() {
     <div className="px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
       <header className="flex items-center justify-between">
         <div>
-          <p className="script text-base text-ink/75">Hello, {owner ? owner.name : profile.name}</p>
+          <p className="script text-base text-cream/70">Hello, {owner ? owner.name : profile.name}</p>
           <h1 className="relative mt-1">
-            <span className="poster text-[3.4rem] text-ink">Cafes</span>
-            <span className="script absolute -bottom-3 left-[52%] -rotate-6 text-[2.6rem] leading-none text-navy drop-shadow-[0_2px_0_rgba(255,243,249,0.35)]">
+            <span className="poster text-[3.4rem] text-cream">Cafes</span>
+            <span className="script absolute -bottom-3 left-[52%] -rotate-6 text-[2.6rem] leading-none text-poster drop-shadow-[0_2px_0_rgba(5,32,47,0.6)]">
               Now
             </span>
           </h1>
@@ -53,17 +53,17 @@ export default function HomePage() {
       </header>
 
       <div className="glass mt-8 flex items-center gap-3 rounded-full px-4">
-        <Icon name="search" className="h-5 w-5 text-cream/75" />
+        <Icon name="search" className="h-5 w-5 text-cream/50" />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search cafes or songs"
-          className="h-12 w-full bg-transparent text-base text-cream outline-none placeholder:text-cream/70"
+          className="h-12 w-full bg-transparent text-base text-cream outline-none placeholder:text-cream/40"
         />
       </div>
 
       <section className="mt-7">
-        <h2 className="mb-3 text-lg font-bold tracking-wide text-ink">Cafes on CafeWave</h2>
+        <h2 className="mb-3 text-lg font-bold tracking-wide">Cafes on CafeWave</h2>
         <div className="no-scrollbar -mx-5 flex snap-x gap-3.5 overflow-x-auto px-5 pb-4 pt-1">
           {cafes.loading &&
             [0, 1, 2].map((i) => <div key={i} className="glass h-48 w-36 shrink-0 animate-pulse rounded-[1.8rem]" />)}
@@ -85,19 +85,19 @@ export default function HomePage() {
           ))}
           {!cafes.loading && cafes.error && (
             <div className="px-1 py-6">
-              <p className="text-sm text-ink/70">Couldn’t load cafes.</p>
-              <button type="button" onClick={() => void cafes.reload()} className="mt-2 text-sm font-bold text-navy underline">
+              <p className="text-sm text-cream/60">Couldn’t load cafes.</p>
+              <button type="button" onClick={() => void cafes.reload()} className="mt-2 text-sm font-bold text-coral underline">
                 Try again
               </button>
             </div>
           )}
           {!cafes.loading && !cafes.error && cafeList.length === 0 && (
             <div className="px-1 py-6">
-              <p className="text-sm text-ink/70">
+              <p className="text-sm text-cream/50">
                 {term ? `No cafes match “${q}”.` : "No cafes are available yet."}
               </p>
               {!term && (
-                <button type="button" onClick={() => void cafes.reload()} className="mt-2 text-sm font-bold text-navy underline">
+                <button type="button" onClick={() => void cafes.reload()} className="mt-2 text-sm font-bold text-coral underline">
                   Refresh cafes
                 </button>
               )}
@@ -105,7 +105,7 @@ export default function HomePage() {
           )}
         </div>
         {!owner && playlist.length === 0 && (
-          <p className="mt-2 px-1 text-[11px] font-medium leading-relaxed text-ink">
+          <p className="mt-2 px-1 text-[11px] leading-relaxed text-cream/55">
             There are no songs in your personal playlist yet. Add a song to get started.
           </p>
         )}
@@ -113,8 +113,8 @@ export default function HomePage() {
 
       <section className="mt-6">
         <div className="mb-2 flex items-end justify-between gap-3">
-          <h2 className="text-lg font-bold tracking-wide text-ink">Top songs</h2>
-          <span className="text-[11px] font-semibold text-ink/80">From our cafes</span>
+          <h2 className="text-lg font-bold tracking-wide">Top songs</h2>
+          <span className="text-[11px] font-semibold text-cream/45">From our cafes</span>
         </div>
         <div className="-mx-2 flex flex-col">
           {topSongs.loading && [0, 1, 2].map((i) => <div key={i} className="glass m-2 h-14 animate-pulse rounded-2xl" />)}
@@ -122,15 +122,15 @@ export default function HomePage() {
             <SongRow key={s.id} song={s} queue={topSongList} index={i} showCafe />
           ))}
           {!topSongs.loading && topSongs.error && (
-            <div className="px-2 py-5 text-sm text-ink/70">
+            <div className="px-2 py-5 text-sm text-cream/55">
               <p>Couldn’t load top songs.</p>
-              <button type="button" onClick={() => void topSongs.reload()} className="mt-2 font-bold text-navy underline">
+              <button type="button" onClick={() => void topSongs.reload()} className="mt-2 font-bold text-coral underline">
                 Try again
               </button>
             </div>
           )}
           {!topSongs.loading && !topSongs.error && topSongList.length === 0 && (
-            <p className="px-2 py-5 text-sm text-ink/70">
+            <p className="px-2 py-5 text-sm text-cream/50">
               {term ? `No top songs match “${q}”.` : "No top songs yet. Cafe owners can choose them in Manage."}
             </p>
           )}
@@ -139,14 +139,14 @@ export default function HomePage() {
 
       {!owner && playlist.length > 0 && (
         <section className="mt-6">
-          <h2 className="mb-2 text-lg font-bold tracking-wide text-ink">My Playlist</h2>
+          <h2 className="mb-2 text-lg font-bold tracking-wide">My Playlist</h2>
           <div className="-mx-2 flex flex-col">
             {songs.loading && [0, 1, 2, 3].map((i) => <div key={i} className="glass m-2 h-14 animate-pulse rounded-2xl" />)}
             {songList.map((s, i) => (
               <SongRow key={s.id} song={s} queue={songList} index={i} showCafe />
             ))}
             {!songs.loading && songList.length === 0 && (
-              <p className="px-2 py-6 text-sm text-ink/70">
+              <p className="px-2 py-6 text-sm text-cream/50">
                 {term ? `No playlist songs match “${q}”.` : "No songs found in your playlist."}
               </p>
             )}

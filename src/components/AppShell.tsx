@@ -23,8 +23,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
 function Logo({ size = "text-6xl" }: { size?: string }) {
   return (
     <div className="relative inline-block">
-      <h1 className={`poster ${size} text-ink`}>Cafe</h1>
-      <span className={`script absolute -bottom-2 left-[38%] -rotate-6 whitespace-nowrap text-navy drop-shadow-[0_2px_0_rgba(255,243,249,0.35)] ${size === "text-6xl" ? "text-5xl" : "text-6xl"}`}>
+      <h1 className={`poster ${size} text-cream`}>Cafe</h1>
+      <span className={`script absolute -bottom-2 left-[38%] -rotate-6 whitespace-nowrap text-poster drop-shadow-[0_2px_0_rgba(5,32,47,0.6)] ${size === "text-6xl" ? "text-5xl" : "text-6xl"}`}>
         Wave
       </span>
     </div>
@@ -54,12 +54,12 @@ function Welcome({ onDismiss }: { onDismiss: () => void }) {
   ];
   return (
     <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[430px] flex-col px-6 pb-8 pt-[max(2rem,env(safe-area-inset-top))]">
-      <p className="script text-center text-lg text-ink/75">Music from your favourite cafes</p>
+      <p className="script text-center text-lg text-cream/80">Music from your favourite cafes</p>
 
       <div className="mt-10 fade-up">
         <div className="relative">
-          <h1 className="poster text-[6.5rem] text-ink">Cafe</h1>
-          <span className="script absolute -bottom-4 left-[26%] -rotate-6 text-[5.5rem] leading-none text-navy drop-shadow-[0_3px_0_rgba(255,243,249,0.35)]">
+          <h1 className="poster text-[6.5rem] text-cream">Cafe</h1>
+          <span className="script absolute -bottom-4 left-[26%] -rotate-6 text-[5.5rem] leading-none text-poster drop-shadow-[0_3px_0_rgba(5,32,47,0.6)]">
             Wave
           </span>
         </div>
@@ -78,7 +78,7 @@ function Welcome({ onDismiss }: { onDismiss: () => void }) {
         ))}
       </div>
 
-      <p className="mt-10 text-center text-[15px] leading-relaxed text-ink/75">
+      <p className="mt-10 text-center text-[15px] leading-relaxed text-cream/70">
         Pick a cafe, hear what is playing on their speakers, save the songs you love and take them home.
       </p>
 
@@ -103,7 +103,7 @@ function Welcome({ onDismiss }: { onDismiss: () => void }) {
         >
           <Icon name="user" className="h-5 w-5" /> Continue as guest
         </button>
-        <p className="pt-1 text-center text-xs text-ink/65">Cafe owners can upload their own playlists.</p>
+        <p className="pt-1 text-center text-xs text-cream/45">Cafe owners can upload their own playlists.</p>
       </div>
     </div>
   );
