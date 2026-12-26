@@ -43,8 +43,8 @@ export default function ManagePage() {
     return (
       <div className="px-6 pt-28 text-center">
         <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-[1.6rem] glass text-4xl">🔒</div>
-        <h1 className="poster mt-6 text-4xl">Owners only</h1>
-        <p className="mt-3 text-cream/65">Login as a cafe owner to upload your own playlist.</p>
+        <h1 className="poster mt-6 text-4xl text-ink">Owners only</h1>
+        <p className="mt-3 text-ink/70">Login as a cafe owner to upload your own playlist.</p>
         <button onClick={() => router.push("/login")} className="btn-primary mt-6 h-14 w-full rounded-full text-base font-bold">
           Login as cafe owner
         </button>
@@ -119,8 +119,8 @@ export default function ManagePage() {
 
   return (
     <div className="px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
-      <p className="script text-base text-cream/70">Cafe dashboard</p>
-      <h1 className="poster mt-1 break-words text-[2.8rem]">{owner.name}</h1>
+      <p className="script text-base text-ink/70">Cafe dashboard</p>
+      <h1 className="poster mt-1 break-words text-[2.8rem] text-ink">{owner.name}</h1>
 
       <div className="mt-5 grid grid-cols-2 gap-3">
         <div className="rounded-[1.6rem] bg-cream p-4 text-ink">

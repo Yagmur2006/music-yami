@@ -13,7 +13,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   viewportFit: "cover",
-  themeColor: "#05202f",
+  themeColor: "#e77aad",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

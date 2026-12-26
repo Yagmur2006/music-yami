@@ -24,7 +24,7 @@ export default function SongRow({
 
   return (
     <div
-      className={`flex items-center gap-3 rounded-2xl p-2 transition-colors ${active ? "bg-white/10" : "active:bg-white/5"}`}
+      className={`flex items-center gap-3 rounded-2xl border border-white/25 p-2 transition-colors ${active ? "bg-cream" : "bg-cream/80 active:bg-cream"}`}
     >
       <button
         type="button"
@@ -44,8 +44,8 @@ export default function SongRow({
           )}
         </Cover>
         <span className="min-w-0">
-          <span className={`block truncate text-[15px] font-semibold ${active ? "text-coral" : "text-cream"}`}>{song.title}</span>
-          <span className="block truncate text-[13px] text-cream/55">
+          <span className={`block truncate text-[15px] font-semibold ${active ? "text-navy" : "text-ink"}`}>{song.title}</span>
+          <span className="block truncate text-[13px] text-ink/65">
             {song.artist}
             {showCafe ? ` · ${song.cafeName}` : ` · ${fmt(song.duration)}`}
           </span>
@@ -55,7 +55,7 @@ export default function SongRow({
         type="button"
         onClick={() => toggleLike(song.id)}
         aria-label={isLiked ? "Unlike" : "Like"}
-        className={`flex h-10 w-10 items-center justify-center rounded-full ${isLiked ? "text-poster" : "text-cream/50"}`}
+        className={`flex h-10 w-10 items-center justify-center rounded-full ${isLiked ? "text-navy" : "text-ink/55"}`}
       >
         <Icon name="heart" filled={isLiked} className="h-[22px] w-[22px]" />
       </button>
@@ -63,7 +63,7 @@ export default function SongRow({
         type="button"
         onClick={() => openSheet(song)}
         aria-label="More options"
-        className="flex h-10 w-8 items-center justify-center text-cream/50"
+        className="flex h-10 w-8 items-center justify-center text-ink/55"
       >
         <Icon name="more" className="h-5 w-5" />
       </button>

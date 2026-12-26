@@ -24,8 +24,8 @@ export default function LibraryPage() {
   return (
     <div className="px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
       <h1 className="relative">
-        <span className="poster text-[3.4rem]">Library</span>
-        <span className="script absolute -bottom-3 left-[48%] -rotate-6 text-[2.4rem] leading-none text-poster drop-shadow-[0_2px_0_rgba(5,32,47,0.6)]">
+        <span className="poster text-[3.4rem] text-ink">Library</span>
+        <span className="script absolute -bottom-3 left-[48%] -rotate-6 text-[2.4rem] leading-none text-navy drop-shadow-[0_2px_0_rgba(255,243,249,0.35)]">
           yours
         </span>
       </h1>

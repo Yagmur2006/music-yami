@@ -88,12 +88,12 @@ export default function CafePage() {
           </button>
         </div>
 
-        <h2 className="mb-2 mt-7 text-lg font-bold tracking-wide">Playlist</h2>
+        <h2 className="mb-2 mt-7 text-lg font-bold tracking-wide text-ink">Playlist</h2>
         <div className="-mx-2">
           {songs.map((s, i) => (
             <SongRow key={s.id} song={s} queue={songs} index={i} />
           ))}
-          {!songs.length && <p className="px-2 py-8 text-center text-sm text-cream/50">This cafe hasn’t uploaded songs yet.</p>}
+          {!songs.length && <p className="px-2 py-8 text-center text-sm text-ink/70">This cafe hasn’t uploaded songs yet.</p>}
         </div>
       </div>
     </div>

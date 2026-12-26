@@ -24,7 +24,7 @@ export default function ProfilePage() {
   return (
     <div className="px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
       <h1 className="relative">
-        <span className="poster text-[3.4rem]">Profile</span>
+        <span className="poster text-[3.4rem] text-ink">Profile</span>
       </h1>
 
       <section className="glass mt-6 rounded-[2rem] p-5">

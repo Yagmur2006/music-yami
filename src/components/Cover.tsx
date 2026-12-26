@@ -1,12 +1,21 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Icon } from "./icons";
 
+const COVER_PALETTES = [
+  ["#ffb3d1", "#f06aac", "#8e4bc2"],
+  ["#e7a6ff", "#a855c7", "#4c3fb5"],
+  ["#a9c5ff", "#5b7fe8", "#3d3ba5"],
+  ["#ffc0d9", "#e77bb5", "#9b4db7"],
+] as const;
+
 export function coverStyle(hue: number): CSSProperties {
+  const palette = COVER_PALETTES[Math.abs(Math.round(hue)) % COVER_PALETTES.length] ?? COVER_PALETTES[0];
+  const [light, middle, dark] = palette;
   return {
     backgroundImage: [
-      "repeating-radial-gradient(circle at 78% 24%, rgba(255,255,255,0.16) 0 2px, transparent 2px 11px)",
-      `radial-gradient(circle at 25% 15%, hsl(${hue} 95% 72%) 0%, transparent 55%)`,
-      `linear-gradient(145deg, hsl(${hue} 85% 52%), hsl(${(hue + 55) % 360} 75% 24%))`,
+      "repeating-radial-gradient(circle at 78% 24%, rgba(255,255,255,0.22) 0 2px, transparent 2px 11px)",
+      `radial-gradient(circle at 25% 15%, ${light} 0%, transparent 58%)`,
+      `linear-gradient(145deg, ${middle}, ${dark})`,
     ].join(","),
   };
 }

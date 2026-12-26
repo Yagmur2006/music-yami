@@ -60,9 +60,9 @@ export default function LoginPage() {
       </button>
 
       <div className="mt-8">
-        <p className="script text-lg text-cream/75">Welcome back</p>
-        <h1 className="poster mt-1 text-[3.2rem]">Cafe owner</h1>
-        <p className="mt-3 text-sm leading-relaxed text-cream/60">
+        <p className="script text-lg text-ink/75">Welcome back</p>
+        <h1 className="poster mt-1 text-[3.2rem] text-ink">Cafe owner</h1>
+        <p className="mt-3 text-sm leading-relaxed text-ink/70">
           Login with the email and password from your CafeWave package.
         </p>
       </div>
